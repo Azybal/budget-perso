@@ -686,13 +686,19 @@ fn main() {
                 });
             #[cfg(target_os = "macos")]
             {
-                b = b.title_bar_style(tauri::TitleBarStyle::Transparent).hidden_title(true).transparent(true);
+                // Créée invisible : le fond en verre est posé avant le premier affichage (sinon la page,
+                // déplacée dans une fenêtre déjà à l'écran, peut ne plus se redessiner)
+                b = b.title_bar_style(tauri::TitleBarStyle::Transparent).hidden_title(true).transparent(true).visible(false);
             }
             let w = b.build()?;
             // Fond en verre sur toute la fenêtre, barre de titre comprise (coins arrondis, comme l'ancienne appli)
             #[cfg(target_os = "macos")]
-            if let Ok(f) = w.ns_window() {
-                natif::fenetre_en_verre(f);
+            {
+                if let Ok(f) = w.ns_window() {
+                    natif::fenetre_en_verre(f);
+                }
+                w.show()?;
+                let _ = w.set_focus();
             }
             let app2 = app.handle().clone();
             w.on_window_event(move |ev| {

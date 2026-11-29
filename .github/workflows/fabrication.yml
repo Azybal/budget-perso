@@ -23,7 +23,7 @@ jobs:
           - os: windows-latest
             nom: windows
             paquets: nsis
-          - os: macos-14
+          - os: macos-latest
             nom: macos
             paquets: app,dmg
           - os: ubuntu-22.04
