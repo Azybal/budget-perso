@@ -1,0 +1,8 @@
+# Composants du module bancaire caché (mêmes versions que l'appli actuelle et la version partagée).
+# Installés uniquement depuis des paquets précompilés (aucun code d'installation exécuté).
+woob==3.7
+schwifty==2026.11.0
+python-jose==3.5.0
+pycryptodomex==3.24.2
+chompjs==1.4.1
+cryptography==50.0.2

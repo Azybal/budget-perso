@@ -1,0 +1,90 @@
+# Fabrication de la nouvelle appli Budget perso (Tauri + moteur Rust + module bancaire caché)
+# sur des machines Windows, macOS et Linux de GitHub.
+# Lancée par le script de publication de l'auteur ; les fichiers produits sont ensuite signés sur
+# son ordinateur (la clé de signature ne vient jamais ici) puis publiés dans une version du dépôt.
+name: Fabrication de la nouvelle appli
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Numéro de version (ex. 6.0.0)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  fabriquer:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            nom: windows
+            paquets: nsis
+          - os: macos-14
+            nom: macos
+            paquets: app,dmg
+          - os: ubuntu-22.04
+            nom: linux
+            paquets: deb,appimage
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+        working-directory: nouvelle-appli
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Composants système (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev librsvg2-dev libayatana-appindicator3-dev \
+            libdbus-1-dev libssl-dev patchelf file
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: nouvelle-appli/appli/src-tauri
+
+      - name: Module bancaire (Python autonome + Woob)
+        run: python banque/fabriquer.py
+
+      - name: Essais du moteur
+        working-directory: nouvelle-appli/moteur
+        run: cargo test --lib
+
+      - name: Appli
+        working-directory: nouvelle-appli/appli/src-tauri
+        env:
+          NO_STRIP: "true"
+        run: npx --yes @tauri-apps/cli@2.13.0 build --bundles ${{ matrix.paquets }} --config "{\"version\":\"${{ inputs.version }}\"}"
+
+      - name: Fichiers produits
+        working-directory: nouvelle-appli/appli/src-tauri/target/release/bundle
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/sortie"
+          case "${{ matrix.nom }}" in
+            windows) cp nsis/*-setup.exe "$GITHUB_WORKSPACE/sortie/" ;;
+            macos)   cp dmg/*.dmg "$GITHUB_WORKSPACE/sortie/"
+                     tar -czf "$GITHUB_WORKSPACE/sortie/Budget-perso-macOS.app.tar.gz" -C macos "Budget perso.app" ;;
+            linux)   cp deb/*.deb appimage/*.AppImage "$GITHUB_WORKSPACE/sortie/" ;;
+          esac
+          ls -la "$GITHUB_WORKSPACE/sortie"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.nom }}
+          path: sortie/
+          if-no-files-found: error

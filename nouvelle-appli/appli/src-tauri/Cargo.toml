@@ -1,0 +1,33 @@
+[package]
+name = "budget-perso"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+budget_moteur = { version = "0.1.0", path = "../../moteur" }
+chrono = "0.4.45"
+rfd = { version = "0.18.0", default-features = false, features = ["xdg-portal"] }
+regex = "1.13.2"
+serde_json = "1.0.154"
+tauri = { version = "2.13.0", features = ["macos-private-api"] }
+tauri-plugin-opener = "2.7.3"
+tauri-plugin-updater = "2"
+
+[dev-dependencies]
+base64 = "0.22"
+minisign-verify = "0.3"
+tempfile = "3.27.0"
+
+[build-dependencies]
+tauri-build = { version = "2.8.0", features = [] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6.2"
+objc2 = "0.6.5"
+objc2-foundation = "0.3.2"
+objc2-local-authentication = "0.3.2"
+security-framework = "3.5.1"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "block2", "objc2-core-foundation", "NSAppearance", "NSBox", "NSColor", "NSColorList", "NSResponder", "NSView", "NSVisualEffectView", "NSWindow"] }
+
+[target.'cfg(not(target_os = "macos"))'.dependencies]
+keyring = { version = "3.6.3", features = ["windows-native", "sync-secret-service", "crypto-rust"] }

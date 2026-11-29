@@ -7,18 +7,18 @@
 Un logiciel de budget personnel pour Windows, macOS et Linux qui se connecte directement à ta banque,
 calcule ton solde de fin de mois, suit tes abonnements et tes crédits, sans aucun serveur ni intermédiaire.
 
-[Télécharger pour Windows](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Windows.zip) ·
-[Télécharger pour macOS](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-macOS.zip) ·
-[Télécharger pour Linux](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Linux.tar.gz)
+[Télécharger pour Windows](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Windows.exe) ·
+[Télécharger pour macOS](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-macOS.dmg) ·
+[Télécharger pour Linux](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Linux.AppImage)
 
 </div>
 
 > [!IMPORTANT]
 > **Pour installer Budget perso**, télécharge le fichier de ton système avec les liens ci-dessus, ou dans la partie
 > **Assets** de la [dernière version](https://github.com/Azybal/budget-perso/releases/latest) :
-> `Budget-perso-Windows.zip`, `Budget-perso-macOS.zip` ou `Budget-perso-Linux.tar.gz`.
+> `Budget-perso-Windows.exe`, `Budget-perso-macOS.dmg` ou `Budget-perso-Linux.AppImage` (ou `budget-perso_amd64.deb`).
 >
-> Les liens **Source code (zip / tar.gz)** ajoutés par GitHub contiennent seulement le code du programme, pas l'installateur.
+> Les liens **Source code (zip / tar.gz)** ajoutés par GitHub contiennent seulement le code source, pas l'appli.
 
 ---
 
@@ -50,12 +50,12 @@ L'interface est soignée : style Apple, effet de verre, thème clair ou sombre, 
 - **Pas de serveur, pas de compte, pas de pub, pas de statistiques d'utilisation.** Personne d'autre que toi ne voit tes chiffres, pas même l'auteur du logiciel.
 - **Connexion directe à ta banque.** Ton ordinateur se connecte lui-même au site de ta banque, sans agrégateur ni intermédiaire.
 - **Identifiants dans le trousseau du système** : Gestionnaire d'identification sous Windows, Trousseau sous macOS, GNOME Keyring ou KWallet sous Linux. Ils sont chiffrés, liés à ta session, et jamais écrits dans un fichier. Si ta banque les refuse, ils sont effacés aussitôt pour éviter un blocage de ton accès.
-- **Fenêtre privée.** L'interface s'affiche dans une vraie fenêtre (pas ton navigateur) qui ne garde ni cache ni cookies. Le moteur local ne répond qu'à cette fenêtre, grâce à une clé secrète renouvelée à chaque lancement.
+- **Fenêtre privée.** L'interface s'affiche dans une vraie fenêtre (pas ton navigateur) qui ne garde ni cache ni cookies. Le moteur est à l'intérieur de l'appli : aucun port réseau n'est ouvert, rien n'est accessible depuis l'extérieur.
 
 **Ce que le logiciel contacte, et rien d'autre :**
 - le site de ta banque, pendant une synchronisation ;
 - GitHub, pour savoir s'il existe une mise à jour (rien de tes données n'est envoyé) ;
-- pendant l'installation seulement : Python, les composants du logiciel et les modules de connexion bancaire.
+- la première fois que tu connectes une banque : le module de connexion de cette banque (Woob).
 
 ---
 
@@ -82,13 +82,13 @@ La session est gardée sur ton ordinateur pour que ta banque ne redemande pas un
 
 | Système | Fichier | Installation |
 |---|---|---|
-| **Windows 10 / 11** | [Budget-perso-Windows.zip](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Windows.zip) | Décompresse, puis double-clique sur `Installer.bat`. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires* puis *Exécuter quand même*. Si le logiciel ne s'ouvre pas, double-clique sur `Depanner.bat` : il affiche l'erreur. |
-| **macOS 11 et plus** | [Budget-perso-macOS.zip](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-macOS.zip) | Décompresse, puis fais un clic droit sur `Installer.command` > *Ouvrir*. L'appli s'installe dans le dossier Applications de ton compte. |
-| **Linux** (x86_64, ARM64) | [Budget-perso-Linux.tar.gz](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Linux.tar.gz) | `tar -xzf Budget-perso-Linux.tar.gz && ./Budget-perso-Linux/installer.sh` |
+| **Windows 10 / 11** | [Budget-perso-Windows.exe](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Windows.exe) | Double-clique sur le fichier : l'appli s'installe pour ton compte, sans droits administrateur. Si Windows affiche « Windows a protégé votre ordinateur », clique sur *Informations complémentaires* puis *Exécuter quand même* (l'appli n'est pas signée par un éditeur payant). |
+| **macOS 11 et plus** (Apple Silicon) | [Budget-perso-macOS.dmg](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-macOS.dmg) | Ouvre le fichier et glisse **Budget perso** dans Applications. Au premier lancement : clic droit sur l'appli > *Ouvrir*. |
+| **Linux** (x86_64) | [Budget-perso-Linux.AppImage](https://github.com/Azybal/budget-perso/releases/latest/download/Budget-perso-Linux.AppImage) ou [.deb](https://github.com/Azybal/budget-perso/releases/latest/download/budget-perso_amd64.deb) | `chmod +x Budget-perso-Linux.AppImage && ./Budget-perso-Linux.AppImage`, ou `sudo apt install ./budget-perso_amd64.deb`. Il faut un trousseau sécurisé (GNOME Keyring ou KWallet). |
 
-L'installation dure environ 5 minutes. Elle se fait dans ton dossier utilisateur, sans droits administrateur, et installe sa propre copie de Python 3.12 (avec OpenSSL 3) sans toucher au reste de ton système.
+Rien d'autre à installer : le moteur (en Rust) et le module de connexion bancaire (Woob, avec sa propre copie de Python, invisible) sont dans l'appli.
 
-Ensuite, ouvre **Budget perso**, clique sur **Connecter ma banque** et laisse-toi guider. Chaque paquet contient un `LISEZMOI.txt` détaillé et un désinstallateur.
+Ensuite, ouvre **Budget perso**, clique sur **Connecter ma banque** et laisse-toi guider. Pour désinstaller : comme n'importe quelle appli (Paramètres > Applications sous Windows, corbeille sous macOS). Tes données restent, sauf si tu supprimes leur dossier.
 
 ---
 
@@ -96,11 +96,10 @@ Ensuite, ouvre **Budget perso**, clique sur **Connecter ma banque** et laisse-to
 
 Au lancement, puis toutes les 6 heures, Budget perso regarde s'il existe une nouvelle version dans les [releases](https://github.com/Azybal/budget-perso/releases) de ce dépôt.
 
-1. Il télécharge le paquet de mise à jour et sa **signature Ed25519**.
-2. Il vérifie la signature avec la clé publique intégrée au logiciel. La clé privée correspondante ne quitte jamais l'ordinateur de l'auteur : un paquet modifié, ou publié par quelqu'un d'autre, est refusé.
-3. Il refuse aussi tout retour à une version plus ancienne.
-4. Il installe la mise à jour en gardant une copie de la version précédente, et la remet automatiquement si quelque chose échoue.
-5. Il te propose de redémarrer.
+1. Il télécharge la nouvelle version et sa **signature Ed25519** (format minisign).
+2. Il la vérifie avec la clé publique intégrée à l'appli. La clé privée ne quitte jamais l'ordinateur de l'auteur : les appli fabriquées sur GitHub sont signées ensuite chez lui, et une version modifiée, ou publiée par quelqu'un d'autre, est refusée.
+3. Le numéro de version fait partie de la signature : impossible de te faire revenir à une ancienne version.
+4. Il l'installe, puis te propose de redémarrer (sous Windows, l'installation se fait au redémarrage).
 
 Tes données ne sont jamais touchées par une mise à jour.
 
@@ -110,31 +109,31 @@ Tes données ne sont jamais touchées par une mise à jour.
 
 | Dossier | Contenu |
 |---|---|
-| [`programme/`](programme) | Le logiciel lui-même : fenêtre (`BudgetPerso.pyw`), moteur local (`moteur/`), mises à jour signées (`mise_a_jour.py`). C'est ce que contient chaque paquet de mise à jour. |
-| [`installateurs/`](installateurs) | Les scripts d'installation et de désinstallation pour Windows, macOS et Linux, avec leur `LISEZMOI.txt`. |
+| [`nouvelle-appli/`](nouvelle-appli) | L'appli actuelle : fenêtre Tauri (`appli/`), moteur en Rust (`moteur/`), module de connexion bancaire (`banque/`), interface (`page/`). Fabriquée par GitHub pour Windows, macOS et Linux ([fabrication](.github/workflows/fabrication.yml)). |
+| [`programme/`](programme), [`installateurs/`](installateurs) | L'ancienne version en Python (jusqu'à la version 5). |
 
-Pour installer, utilise plutôt les fichiers prêts à l'emploi de la [dernière version](https://github.com/Azybal/budget-perso/releases/latest) : ils réunissent le programme et l'installateur.
+Pour installer, utilise plutôt les fichiers prêts à l'emploi de la [dernière version](https://github.com/Azybal/budget-perso/releases/latest).
 
 ---
 
 ## Comment ça marche
 
 ```
-┌────────────────────────── ton ordinateur ──────────────────────────┐
-│                                                                    │
-│  Fenêtre Budget perso ──(clé secrète)──▶ Moteur local (Python)     │
-│   interface HTML/CSS                      ├─ base SQLite (données) │
-│   pywebview, mode privé                   ├─ calculs : prévision,  │
-│                                           │  abonnements, crédits  │
-│  Trousseau du système ──(en mémoire)──▶  └─ synchronisation Woob ─┼──▶ site de ta banque
-│   identifiants chiffrés                                            │
-└────────────────────────────────────────────────────────────────────┘
+┌─────────────────────────── ton ordinateur ───────────────────────────┐
+│                                                                      │
+│  Appli Budget perso (Tauri)                                          │
+│   ├─ interface HTML/CSS, fenêtre privée                              │
+│   ├─ moteur en Rust ── base SQLite (tes données)                     │
+│   │   calculs : prévisionnel, budget, abonnements, crédits           │
+│   └─ module bancaire (Woob) ◀──(en mémoire)── trousseau du système ──┼──▶ site de ta banque
+│                                                                      │
+└──────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Moteur** : Python, bibliothèque standard et SQLite. Il catégorise les opérations, reconnaît les marchands, suit les abonnements et les crédits, et calcule le prévisionnel.
-- **Synchronisation** : un processus séparé reçoit les identifiants en mémoire, par un canal privé, se connecte à la banque avec Woob, puis enregistre opérations, soldes et opérations à venir.
-- **Interface** : une page HTML/CSS/JS servie uniquement sur `127.0.0.1` et affichée dans une fenêtre native (WebView2 sous Windows, WebKit sous macOS, Qt WebEngine sous Linux).
-- **Mises à jour** : releases GitHub signées en Ed25519 et vérifiées avec la bibliothèque `cryptography`.
+- **Moteur** : Rust et SQLite. Il catégorise les opérations, reconnaît les marchands, suit les abonnements et les crédits, et calcule le prévisionnel.
+- **Synchronisation** : un processus séparé reçoit les identifiants en mémoire, par un canal privé, se connecte à la banque avec Woob et renvoie comptes et opérations ; le moteur les enregistre (sans doublons).
+- **Interface** : une page HTML/CSS/JS affichée dans la fenêtre native du système (WebView2 sous Windows, WebKit sous macOS et Linux), servie de l'intérieur de l'appli, sans réseau.
+- **Mises à jour** : releases GitHub signées en Ed25519, vérifiées par l'appli avant installation.
 
 ---
 
@@ -150,4 +149,4 @@ Tes identifiants sont protégés par ta session (trousseau du système). Pour pr
 Le module de connexion de ta banque se met à jour tout seul quand il est corrigé. En attendant, tu peux importer un relevé CSV ou OFX.
 
 **Comment désinstaller ?**
-Lance le désinstallateur inclus dans le paquet. Il retire le logiciel et efface tes identifiants du trousseau. Tes données ne sont supprimées que si tu le confirmes.
+Comme n'importe quelle appli. Avant, déconnecte tes banques dans Paramètres > Banques pour effacer tes identifiants du trousseau.

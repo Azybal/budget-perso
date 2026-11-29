@@ -1,0 +1,18 @@
+[package]
+name = "budget_moteur"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+chrono = "0.4.45"
+encoding_rs = "0.8.44"
+form_urlencoded = "1.2.3"
+regex = "1.13.2"
+rusqlite = { version = "0.43.0", features = ["bundled", "backup"] }
+serde = "1"
+serde_json = "1.0.154"
+sha1_smol = "1.0.1"
+unicode-normalization = "0.1.26"
+
+[dev-dependencies]
+tempfile = "3.27.0"
